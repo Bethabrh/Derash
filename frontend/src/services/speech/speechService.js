@@ -34,7 +34,9 @@ async function transcribeWithBackend(audioBlob) {
   const formData = new FormData();
   formData.append('file', audioBlob, `derash-recording.${extension}`);
 
-  const response = await apiClient.postFormData('/speech/transcribe', formData);
+  const response = await apiClient.postFormData('/speech/transcribe', formData, {
+    timeoutMs: 90000,
+  });
 
   return {
     transcript: response.transcript || '',
