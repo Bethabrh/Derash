@@ -1,37 +1,51 @@
 /**
  * Development mock speech recognition provider.
  *
- * IMPORTANT:
- * This does NOT perform real speech recognition. It simulates an ASR response
- * with a short delay so the full Derash user journey can be developed and tested
- * before an open-source Amharic ASR API is connected via FastAPI.
+ * This does NOT perform speech recognition. It returns a sample transcript after
+ * a short delay so the confirmation flow can be tested before an open speech
+ * API is connected through the backend.
  */
 
 export const MOCK_TRANSCRIPT_PRESETS = [
   {
     id: 'severe-bleeding',
-    labelAm: 'ናሙና 1፡ ከባድ ደም መፍሰስ',
-    transcript: 'እግሩ በስለት ተቆርጦ ከባድ ደም መፍሰስ አለ፣ ደሙ አላቆምም አለ።',
+    label: { en: 'Sample: severe bleeding', am: 'ናሙና፡ ከባድ ደም መፍሰስ' },
+    transcript: {
+      en: 'There is heavy bleeding from the leg and it will not stop.',
+      am: 'እግሩ በስለት ተቆርጦ ከባድ ደም መፍሰስ አለ፣ ደሙ አላቆምም።',
+    },
   },
   {
     id: 'burns',
-    labelAm: 'ናሙና 2፡ ቃጠሎ',
-    transcript: 'በፈላ ውሃ እጁ በጣም ተቃጥሏል እና እያመመው ነው።',
+    label: { en: 'Sample: burn', am: 'ናሙና፡ ቃጠሎ' },
+    transcript: {
+      en: 'Boiling water burned his hand and it is very painful.',
+      am: 'በፈላ ውሃ እጁ በጣም ተቃጥሏል እና እያመመው ነው።',
+    },
   },
   {
     id: 'choking',
-    labelAm: 'ናሙና 3፡ መታነቅ',
-    transcript: 'ምግብ ጉሮሮው ላይ ቆሞ ታንቋል፣ መተንፈስ አቅቶታል።',
+    label: { en: 'Sample: choking', am: 'ናሙና፡ መታነቅ' },
+    transcript: {
+      en: 'Food is stuck and he is choking. He cannot breathe.',
+      am: 'ምግብ ጉሮሮው ላይ ቆሞ ታንቋል፣ መተንፈስ አቅቶታል።',
+    },
   },
   {
     id: 'seizures',
-    labelAm: 'ናሙና 4፡ የሚጥል ህመም / መንቀጥቀጥ',
-    transcript: 'ሰውነቱ በድንገት እየተንቀጠቀጠ ነው እና ራሱን ሳተ።',
+    label: { en: 'Sample: seizure', am: 'ናሙና፡ መንቀጥቀጥ' },
+    transcript: {
+      en: 'She is having a seizure and her body is shaking.',
+      am: 'ሰውነቷ በድንገት እየተንቀጠቀጠ ነው እና ራሷን ሳተች።',
+    },
   },
   {
     id: 'unmatched',
-    labelAm: 'ናሙና 5፡ ያልተለየ ሁኔታ (ለሙከራ)',
-    transcript: 'ትንሽ ራስ ምታት እና የሆድ ህመም ይሰማኛል።',
+    label: { en: 'Sample: no category match', am: 'ናሙና፡ ያልተዛመደ ሁኔታ' },
+    transcript: {
+      en: 'I have a mild headache and a stomachache.',
+      am: 'ትንሽ ራስ ምታት እና የሆድ ህመም ይሰማኛል።',
+    },
   },
 ];
 
@@ -40,10 +54,12 @@ function wait(ms) {
 }
 
 export async function transcribeWithMock(audioBlob, options = {}) {
-  const { presetId = 'severe-bleeding', simulatedDelayMs = 950 } = options;
+  const { presetId = 'severe-bleeding', language = 'en', simulatedDelayMs = 900 } = options;
 
   if (!audioBlob || audioBlob.size === 0) {
-    throw new Error('የተቀዳው ድምጽ ባዶ ስለሆነ መተርጎም አልተቻለም። እባክዎ እንደገና ይቅዱ።');
+    const error = new Error('The recording was empty.');
+    error.code = 'EMPTY_RECORDING';
+    throw error;
   }
 
   await wait(simulatedDelayMs);
@@ -52,13 +68,15 @@ export async function transcribeWithMock(audioBlob, options = {}) {
     MOCK_TRANSCRIPT_PRESETS.find((item) => item.id === presetId) ||
     MOCK_TRANSCRIPT_PRESETS[0];
 
+  const transcript =
+    selectedPreset.transcript[language] || selectedPreset.transcript.en;
+
   return {
-    transcript: selectedPreset.transcript,
+    transcript,
     provider: 'mock',
     isMock: true,
-    language: 'am',
+    language,
     audioSizeBytes: audioBlob.size,
-    noticeAm:
-      'ይህ ጽሑፍ የሙከራ ማስመሰያ (Mock Mode) ውጤት ነው እንጂ እውነተኛ የአማርኛ የድምጽ መለያ API አይደለም። ጽሑፉን ከታች ማስተካከል ይችላሉ።',
+    noticeKey: 'mockNotice',
   };
 }

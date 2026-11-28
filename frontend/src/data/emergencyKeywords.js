@@ -1,7 +1,7 @@
 /**
- * Configurable Amharic keyword and phrase rules for transparent category matching.
- * This is NOT a clinical classifier or AI diagnosis engine.
- * The team can expand and refine these keyword lists independently of UI code.
+ * Keyword rules for a transparent category suggestion.
+ * This is not a clinical classifier. English and Amharic terms are both checked
+ * so an Amharic description still matches when the interface is in English.
  */
 export const EMERGENCY_KEYWORD_RULES = {
   'severe-bleeding': {
@@ -11,6 +11,12 @@ export const EMERGENCY_KEYWORD_RULES = {
       'ደም እየፈሰሰ',
       'ብዙ ደም',
       'የማያቋርጥ ደም',
+      'severe bleeding',
+      'heavy bleeding',
+      'bleeding heavily',
+      "won't stop bleeding",
+      'will not stop bleeding',
+      'lots of blood',
     ],
     keywords: [
       'ደም',
@@ -20,6 +26,10 @@ export const EMERGENCY_KEYWORD_RULES = {
       'ተቆርጧል',
       'ቆረጠ',
       'መቁሰል',
+      'bleeding',
+      'blood',
+      'hemorrhage',
+      'haemorrhage',
     ],
   },
   burns: {
@@ -29,6 +39,11 @@ export const EMERGENCY_KEYWORD_RULES = {
       'በእሳት ተቃጠለ',
       'እሳት አቃጠለው',
       'ቆዳ ተቃጥሏል',
+      'boiling water',
+      'hot water',
+      'caught fire',
+      'chemical burn',
+      'electrical burn',
     ],
     keywords: [
       'ቃጠሎ',
@@ -39,6 +54,12 @@ export const EMERGENCY_KEYWORD_RULES = {
       'እሳት',
       'ተለበለበ',
       'አቃጠለ',
+      'burn',
+      'burned',
+      'burnt',
+      'burning',
+      'scald',
+      'scalded',
     ],
   },
   choking: {
@@ -48,6 +69,10 @@ export const EMERGENCY_KEYWORD_RULES = {
       'ምግብ ቆመ',
       'ጉሮሮ ላይ ቆመ',
       'አየር አጥሯል',
+      "can't breathe",
+      'cannot breathe',
+      'food stuck',
+      'choking on',
     ],
     keywords: [
       'መታነቅ',
@@ -56,17 +81,24 @@ export const EMERGENCY_KEYWORD_RULES = {
       'ታነቀች',
       'ተናንቋል',
       'ጉሮሮ',
-      'መተንፈስ',
       'አነቀው',
+      'choking',
+      'choked',
+      'choke',
+      'heimlich',
     ],
   },
   seizures: {
     phrases: [
       'የሚጥል ህመም',
+      'የሚጥል በሽታ',
       'ራሱን ሳተ',
       'ራሷን ሳተች',
       'ድንገተኛ መንቀጥቀጥ',
       'አፍ አረፋ',
+      'having a seizure',
+      'convulsion',
+      'uncontrollable shaking',
     ],
     keywords: [
       'መንቀጥቀጥ',
@@ -78,7 +110,11 @@ export const EMERGENCY_KEYWORD_RULES = {
       'ይጥላል',
       'ጥሎታል',
       'መንፈራገጥ',
-      'አረፋ',
+      'seizure',
+      'seizures',
+      'epilepsy',
+      'convulsing',
+      'convulsions',
     ],
   },
 };

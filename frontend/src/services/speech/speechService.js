@@ -20,7 +20,9 @@ export function getSpeechServiceConfig() {
 
 async function transcribeWithBackend(audioBlob) {
   if (!audioBlob || audioBlob.size === 0) {
-    throw new Error('የተቀዳው ድምጽ ባዶ ነው። እባክዎ እንደገና ይቅዱ።');
+    const error = new Error('The recording was empty.');
+    error.code = 'EMPTY_RECORDING';
+    throw error;
   }
 
   const extension = audioBlob.type.includes('mp4')
@@ -40,7 +42,7 @@ async function transcribeWithBackend(audioBlob) {
     isMock: Boolean(response.is_mock),
     language: response.language || 'am',
     audioSizeBytes: audioBlob.size,
-    noticeAm: '',
+    noticeKey: response.is_mock ? 'mockNotice' : '',
   };
 }
 

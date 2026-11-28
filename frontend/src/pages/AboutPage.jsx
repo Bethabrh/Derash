@@ -1,109 +1,52 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-import {
-  BookOpen,
-  Globe,
-  HeartHandshake,
-  Lock,
-  Mic,
-  ShieldCheck,
-  Users,
-} from 'lucide-react';
+import { BookOpen, Globe, HeartHandshake, Lock, Mic, ShieldCheck, Users } from 'lucide-react';
 import { SafetyNoticeBanner } from '../components/SafetyNoticeBanner';
+import { useLanguage } from '../context/LanguageContext';
 import { useDocumentTitle } from '../hooks/useDocumentTitle';
 
-const ABOUT_CARDS = [
-  {
-    icon: HeartHandshake,
-    titleAm: 'ደራሽ ምንድን ነው?',
-    bodyAm:
-      'ደራሽ (DERASH) ለአማርኛ ተናጋሪ ማህበረሰብ በድንገተኛ የጤና አደጋ ወቅት ግልጽ እና ተደራሽ የመጀመሪያ እርዳታ መመሪያ ለመስጠት የተገነባ የድር መተግበሪያ ነው። ተጠቃሚዎች ሁኔታውን በድምጻቸው በመግለጽ ወይም በእጅ በመምረጥ ተገቢውን መመሪያ በፍጥነት እንዲያገኙ ያግዛል።',
-  },
-  {
-    icon: Users,
-    titleAm: 'የሚፈታው ችግር',
-    bodyAm:
-      'በድንገተኛ አደጋ ጊዜ ሰዎች በጭንቀት ውስጥ ስለሚሆኑ ረጃጅም የእንግሊዝኛ ጽሑፎችን ማንበብ ወይም መፈለግ ይከብዳቸዋል። በቋንቋ ልዩነት እና በመረጃ እጥረት ምክንያት የሚፈጠረውን ክፍተት ለመቀነስ በአማርኛ የተዘጋጀ ቀላል የድምጽ ተደራሽነት አስፈላጊ ነው።',
-  },
-  {
-    icon: Globe,
-    titleAm: 'የአማርኛ የድምጽ ተደራሽነት ለምን አስፈላጊ ሆነ?',
-    bodyAm:
-      'በድንገተኛ ጊዜ በአፍ መፍቻ ቋንቋ መናገር መረጃን በፍጥነት ለመግለጽ እና ለመረዳት ያስችላል። የቴክኖሎጂ ልምድ ውስን ለሆነባቸው ወይም በፍጥነት መጻፍ ለማይችሉ ሰዎች የድምጽ ግብዓት ትልቅ እፎይታ ይሰጣል።',
-  },
-  {
-    icon: Mic,
-    titleAm: 'የድምጽ መለያ ቴክኖሎጂ እንዴት ይሠራል?',
-    bodyAm:
-      'ደራሽ የተቀዳውን የአማርኛ ድምጽ በተለዋዋጭ የድምጽ አገልግሎት (Modular Speech Service) በኩል ወደ ጽሑፍ ይቀይራል። በአሁኑ የልማት ደረጃ የሙከራ ማስመሰያ (Mock Mode) ጥቅም ላይ ውሏል፤ በቀጣይ ከFastAPI የጀርባ አገልጋይ ጋር የሚገናኝ ክፍት የአማርኛ የድምጽ መለያ API ይተካል።',
-  },
-  {
-    icon: Lock,
-    titleAm: 'ግላዊነት እና ኃላፊነት የተሞላ ቴክኖሎጂ',
-    bodyAm:
-      'ማይክሮፎን የሚከፈተው ተጠቃሚው ሲጫን ብቻ ነው፤ ከበስተጀርባ አይቀዳም እና የድምጽ ቅጂዎች በቋሚነት አይቀመጡም። የAPI ሚስጥራዊ ቁልፎች በአሳሽ ውስጥ አይቀመጡም። እንዲሁም የጽሑፍ ትንተናው የህክምና ምርመራ ስላልሆነ ሁልጊዜ የተጠቃሚውን ማረጋገጫ ይጠይቃል።',
-  },
-  {
-    icon: ShieldCheck,
-    titleAm: 'የህክምና ይዘት ደህንነት',
-    bodyAm:
-      'በዚህ የመጀመሪያ ፕሮቶታይፕ ውስጥ ያሉ የመጀመሪያ እርዳታ እርምጃዎች የህክምና ማረጋገጫ የሚጠብቁ ናሙናዎች ናቸው። ደራሽ መድኃኒት አያዝም፣ ምርመራ አያደርግም፣ እና በታመኑ የጤና ምንጮች የተረጋገጠ መመሪያ ብቻ ለማተም ቁርጠኛ ነው።',
-  },
-];
+const ICONS = [HeartHandshake, Users, Globe, Mic, Lock, ShieldCheck];
 
 export function AboutPage() {
-  useDocumentTitle('ስለ ደራሽ');
+  const { t } = useLanguage();
+  useDocumentTitle(t.about.pageTitle);
 
   return (
-    <div className="mx-auto max-w-5xl space-y-10 px-4 py-8 sm:px-6 sm:py-12">
-      <header className="space-y-4 rounded-3xl border border-derash-border bg-white p-6 shadow-card sm:p-10">
-        <span className="inline-flex items-center rounded-full bg-derash-green-soft px-3.5 py-1 text-xs font-semibold text-derash-green">
-          ስለ ፕሮጀክቱ
-        </span>
-        <h1 className="text-2xl font-extrabold text-derash-ink sm:text-4xl">
-          ስለ ደራሽ (DERASH)
-        </h1>
-        <p className="max-w-3xl text-sm leading-relaxed text-derash-muted sm:text-base">
-          «ድምጽዎ። ቋንቋዎ። በሚያስፈልግበት ጊዜ የመጀመሪያ እርዳታ መመሪያ።» — ደራሽ በአራት ተማሪዎች
-          ቡድን ለሃካቶን የተገነባ እና ለአማርኛ ተናጋሪዎች ተደራሽ የድንገተኛ መረጃ አቅርቦትን ለማሻሻል ያለመ
-          ፕሮጀክት ነው።
+    <div className="mx-auto max-w-5xl space-y-8 px-4 py-8 sm:px-6 sm:py-10">
+      <header className="rounded-2xl border border-derash-border bg-white p-6 shadow-card sm:p-8">
+        <p className="text-sm font-semibold text-derash-navy">{t.about.eyebrow}</p>
+        <h1 className="mt-2 text-3xl font-bold text-derash-navy sm:text-4xl">{t.about.title}</h1>
+        <p className="mt-3 max-w-3xl text-base leading-relaxed text-derash-muted">
+          {t.about.description}
         </p>
-
-        <div className="flex flex-wrap gap-3 pt-2">
+        <div className="mt-5 flex flex-wrap gap-3">
           <Link
             to="/voice"
-            className="inline-flex items-center gap-2 rounded-2xl bg-derash-green px-5 py-3 text-sm font-bold text-white hover:bg-derash-green-dark"
+            className="inline-flex items-center gap-2 rounded-xl bg-derash-navy px-4 py-3 text-sm font-semibold text-white hover:bg-derash-navy-deep"
           >
             <Mic className="h-4 w-4" aria-hidden="true" />
-            <span>የድምጽ ረዳቱን ይሞክሩ</span>
+            {t.about.tryVoice}
           </Link>
           <Link
             to="/guides"
-            className="inline-flex items-center gap-2 rounded-2xl border border-derash-border bg-derash-bg px-5 py-3 text-sm font-semibold text-derash-ink hover:bg-derash-green-soft/50"
+            className="inline-flex items-center gap-2 rounded-xl border border-derash-border px-4 py-3 text-sm font-semibold text-derash-navy hover:bg-derash-navy-soft"
           >
-            <BookOpen className="h-4 w-4 text-derash-green" aria-hidden="true" />
-            <span>መመሪያዎችን ይመልከቱ</span>
+            <BookOpen className="h-4 w-4" aria-hidden="true" />
+            {t.about.browse}
           </Link>
         </div>
       </header>
 
-      <div className="grid gap-5 md:grid-cols-2">
-        {ABOUT_CARDS.map((card) => {
-          const IconComponent = card.icon;
+      <div className="grid gap-4 md:grid-cols-2">
+        {t.about.cards.map((card, index) => {
+          const Icon = ICONS[index] || HeartHandshake;
           return (
-            <article
-              key={card.titleAm}
-              className="rounded-3xl border border-derash-border bg-white p-6 shadow-card"
-            >
-              <div className="mb-4 flex h-11 w-11 items-center justify-center rounded-xl bg-derash-green-soft text-derash-green">
-                <IconComponent className="h-5 w-5" aria-hidden="true" />
-              </div>
-              <h2 className="mb-2 text-lg font-bold text-derash-ink">
-                {card.titleAm}
-              </h2>
-              <p className="text-sm leading-relaxed text-derash-muted">
-                {card.bodyAm}
-              </p>
+            <article key={card.title} className="rounded-2xl border border-derash-border bg-white p-5 shadow-card">
+              <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-derash-navy-soft text-derash-navy">
+                <Icon className="h-5 w-5" aria-hidden="true" />
+              </span>
+              <h2 className="mt-3 text-lg font-bold text-derash-navy">{card.title}</h2>
+              <p className="mt-2 text-sm leading-relaxed text-derash-muted sm:text-base">{card.body}</p>
             </article>
           );
         })}

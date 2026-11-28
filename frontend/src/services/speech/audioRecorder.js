@@ -46,24 +46,24 @@ function mapMediaError(error) {
   const name = error?.name || '';
   if (name === 'NotAllowedError' || name === 'PermissionDeniedError') {
     return new AudioRecorderError(
-      'የማይክሮፎን ፈቃድ አልተሰጠም። እባክዎ በአሳሽዎ ቅንብር ውስጥ የማይክሮፎን ፈቃድ ይፍቀዱ ወይም ከታች ያሉትን መመሪያዎች በቀጥታ ይምረጡ።',
+      'Microphone permission was denied.',
       RECORDER_ERROR_CODES.PERMISSION_DENIED
     );
   }
   if (name === 'NotFoundError' || name === 'DevicesNotFoundError') {
     return new AudioRecorderError(
-      'ማይክሮፎን አልተገኘም። እባክዎ ማይክሮፎን መገናኘቱን ያረጋግጡ ወይም መመሪያዎቹን በእጅ ይምረጡ።',
+      'No microphone was found.',
       RECORDER_ERROR_CODES.NO_MICROPHONE
     );
   }
   if (name === 'NotReadableError' || name === 'TrackStartError') {
     return new AudioRecorderError(
-      'ማይክሮፎኑ በሌላ መተግበሪያ እየተጠቀመ ነው። እባክዎ ሌሎች የድምጽ መተግበሪያዎችን ዘግተው እንደገና ይሞክሩ።',
+      'The microphone is being used by another app.',
       RECORDER_ERROR_CODES.DEVICE_BUSY
     );
   }
   return new AudioRecorderError(
-    'የድምጽ መቅረጫውን ማስጀመር አልተቻለም። እባክዎ እንደገና ይሞክሩ።',
+    'Recording could not be started.',
     RECORDER_ERROR_CODES.UNKNOWN
   );
 }
@@ -84,7 +84,7 @@ export function createAudioRecorder() {
   async function start() {
     if (!isAudioRecordingSupported()) {
       throw new AudioRecorderError(
-        'ይህ አሳሽ (Browser) የድምጽ መቅረጽን አይደግፍም። እባክዎ ዘመናዊ አሳሽ ይጠቀሙ ወይም መመሪያዎቹን በእጅ ይክፈቱ።',
+        'This browser cannot record audio.',
         RECORDER_ERROR_CODES.NOT_SUPPORTED
       );
     }
@@ -119,7 +119,7 @@ export function createAudioRecorder() {
         releaseStream();
         reject(
           new AudioRecorderError(
-            'የተጀመረ የድምጽ ቀረጻ የለም።',
+            'There is no active recording.',
             RECORDER_ERROR_CODES.EMPTY_RECORDING
           )
         );
@@ -138,7 +138,7 @@ export function createAudioRecorder() {
         if (!blob || blob.size === 0) {
           reject(
             new AudioRecorderError(
-              'የተቀዳው ድምጽ ባዶ ነው። እባክዎ ወደ ማይክሮፎኑ ቀርበው እንደገና ይቅዱ።',
+              'The recording was empty.',
               RECORDER_ERROR_CODES.EMPTY_RECORDING
             )
           );
@@ -159,7 +159,7 @@ export function createAudioRecorder() {
         mediaRecorder = null;
         reject(
           new AudioRecorderError(
-            'ድምጹን በማቆም ላይ ስህተት ተፈጥሯል። እባክዎ እንደገና ይሞክሩ።',
+            'The recording could not be stopped.',
             RECORDER_ERROR_CODES.UNKNOWN
           )
         );

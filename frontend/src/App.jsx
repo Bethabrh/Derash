@@ -5,6 +5,8 @@ import { AboutPage } from './pages/AboutPage';
 import { GuideDetailPage } from './pages/GuideDetailPage';
 import { GuidesPage } from './pages/GuidesPage';
 import { HomePage } from './pages/HomePage';
+import { HowItWorksPage } from './pages/HowItWorksPage';
+import { NotFoundPage } from './pages/NotFoundPage';
 import { VoiceAssistantPage } from './pages/VoiceAssistantPage';
 
 function ScrollToTop() {
@@ -26,8 +28,9 @@ export default function App() {
         <Route path="/voice" element={<VoiceAssistantPage />} />
         <Route path="/guides" element={<GuidesPage />} />
         <Route path="/guides/:categoryId" element={<GuideDetailPage />} />
+        <Route path="/how-it-works" element={<HowItWorksPage />} />
         <Route path="/about" element={<AboutPage />} />
-        <Route path="*" element={<HomePage />} />
+        <Route path="*" element={<NotFoundPage />} />
       </Routes>
     </MainLayout>
   );

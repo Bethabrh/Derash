@@ -1,80 +1,49 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-import { getTranslations } from '../data/translations';
+import { useLanguage } from '../context/LanguageContext';
 import { DerashLogo } from './DerashLogo';
 
 export function Footer() {
-  const t = getTranslations('am');
+  const { t } = useLanguage();
+
+  const links = [
+    { to: '/', label: t.nav.home },
+    { to: '/guides', label: t.nav.guides },
+    { to: '/voice', label: t.footer.voice },
+    { to: '/how-it-works', label: t.nav.howItWorks },
+    { to: '/about', label: t.nav.about },
+  ];
 
   return (
-    <footer className="mt-16 border-t border-derash-border bg-white">
-      <div className="mx-auto max-w-6xl px-4 py-12 sm:px-6">
-        <div className="grid gap-10 md:grid-cols-3">
-          <div className="space-y-3">
-            <DerashLogo size="sm" showTagline />
-            <p className="text-sm leading-relaxed text-derash-muted">
-              {t.footer.description}
-            </p>
-          </div>
-
-          <div>
-            <h3 className="mb-3 text-sm font-bold text-derash-ink">
-              {t.footer.linksTitle}
-            </h3>
-            <ul className="space-y-2.5 text-sm">
-              <li>
-                <Link
-                  to="/"
-                  className="text-derash-muted transition-colors hover:text-derash-green"
-                >
-                  {t.nav.home}
-                </Link>
-              </li>
-              <li>
-                <Link
-                  to="/voice"
-                  className="text-derash-muted transition-colors hover:text-derash-green"
-                >
-                  የድምጽ እርዳታ ረዳት
-                </Link>
-              </li>
-              <li>
-                <Link
-                  to="/guides"
-                  className="text-derash-muted transition-colors hover:text-derash-green"
-                >
-                  {t.nav.guides}
-                </Link>
-              </li>
-              <li>
-                <Link
-                  to="/about"
-                  className="text-derash-muted transition-colors hover:text-derash-green"
-                >
-                  {t.nav.about}
-                </Link>
-              </li>
-            </ul>
-          </div>
-
-          <div className="space-y-3">
-            <h3 className="text-sm font-bold text-derash-ink">
-              {t.footer.feedbackTitle}
-            </h3>
-            <p className="text-sm leading-relaxed text-derash-muted">
-              {t.footer.feedbackPlaceholder}
-            </p>
-            <p className="rounded-xl border border-derash-border bg-derash-bg p-3 text-xs leading-relaxed text-derash-muted">
-              {t.footer.acknowledgement}
-            </p>
-          </div>
+    <footer className="mt-16 bg-derash-navy text-white">
+      <div className="mx-auto grid max-w-6xl gap-10 px-4 py-12 sm:px-6 md:grid-cols-3">
+        <div className="space-y-4">
+          <DerashLogo size="sm" showTagline tone="inverse" />
+          <p className="text-sm leading-relaxed text-white/80">{t.footer.description}</p>
         </div>
 
-        <div className="mt-10 flex flex-col items-start justify-between gap-2 border-t border-derash-border pt-6 text-xs text-derash-muted sm:flex-row sm:items-center">
-          <p>{t.footer.copyright}</p>
-          <p>
-            Your voice. Your language. First-aid guidance when it matters.
-          </p>
+        <div>
+          <h2 className="text-sm font-bold">{t.footer.linksTitle}</h2>
+          <ul className="mt-3 space-y-2 text-sm">
+            {links.map((link) => (
+              <li key={link.to}>
+                <Link to={link.to} className="text-white/80 transition-colors hover:text-white">
+                  {link.label}
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </div>
+
+        <div>
+          <h2 className="text-sm font-bold">{t.footer.safetyTitle}</h2>
+          <p className="mt-3 text-sm leading-relaxed text-white/80">{t.safety.body}</p>
+        </div>
+      </div>
+      <div className="border-t border-white/10">
+        <div className="mx-auto max-w-6xl space-y-3 px-4 py-6 sm:px-6">
+          <p className="text-xs leading-relaxed text-white/70">{t.footer.acknowledgement}</p>
+          <p className="text-xs text-white/60">{t.footer.copyright}</p>
         </div>
       </div>
     </footer>

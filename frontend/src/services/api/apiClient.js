@@ -49,11 +49,11 @@ async function request(endpoint, options = {}) {
       throw error;
     }
     if (error.name === 'AbortError') {
-      throw new ApiError('የአገልጋዩ ምላሽ ጊዜው አልፏል። እባክዎ እንደገና ይሞክሩ።', {
+      throw new ApiError('The server took too long to respond.', {
         code: 'TIMEOUT',
       });
     }
-    throw new ApiError('ከጀርባ አገልጋዩ (Backend) ጋር መገናኘት አልተቻለም።', {
+    throw new ApiError('Could not reach the server.', {
       code: 'NETWORK_ERROR',
       details: error.message,
     });

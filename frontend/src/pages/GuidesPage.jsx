@@ -3,81 +3,119 @@ import { Link } from 'react-router-dom';
 import { Mic, Search } from 'lucide-react';
 import { CategoryCard } from '../components/CategoryCard';
 import { SafetyNoticeBanner } from '../components/SafetyNoticeBanner';
+import { useLanguage } from '../context/LanguageContext';
 import { EMERGENCY_CATEGORIES } from '../data/emergencyCategories';
 import { useDocumentTitle } from '../hooks/useDocumentTitle';
+import { formatMessage, pickLocale } from '../utils/localeText';
+
+const FILTERS = ['all', 'critical', 'urgent'];
 
 export function GuidesPage() {
-  useDocumentTitle('የመጀመሪያ እርዳታ መመሪያዎች');
+  const { t } = useLanguage();
+  useDocumentTitle(t.guides.pageTitle);
   const [searchQuery, setSearchQuery] = useState('');
+  const [urgency, setUrgency] = useState('all');
 
   const filteredCategories = useMemo(() => {
     const query = searchQuery.trim().toLowerCase();
-    if (!query) {
-      return EMERGENCY_CATEGORIES;
-    }
-    return EMERGENCY_CATEGORIES.filter(
-      (category) =>
-        category.titleAm.toLowerCase().includes(query) ||
-        category.shortDescriptionAm.toLowerCase().includes(query)
-    );
-  }, [searchQuery]);
+    return EMERGENCY_CATEGORIES.filter((category) => {
+      if (urgency !== 'all' && category.urgencyLevel !== urgency) {
+        return false;
+      }
+      if (!query) {
+        return true;
+      }
+      const haystack = [
+        pickLocale(category.title, 'en'),
+        pickLocale(category.title, 'am'),
+        pickLocale(category.shortDescription, 'en'),
+        pickLocale(category.shortDescription, 'am'),
+        category.searchText,
+      ]
+        .join(' ')
+        .toLowerCase();
+      return haystack.includes(query);
+    });
+  }, [searchQuery, urgency]);
 
   return (
-    <div className="mx-auto max-w-6xl space-y-10 px-4 py-8 sm:px-6 sm:py-12">
-      <header className="flex flex-col justify-between gap-6 rounded-3xl border border-derash-border bg-white p-6 shadow-card sm:p-8 lg:flex-row lg:items-center">
-        <div className="max-w-2xl space-y-2.5">
-          <h1 className="text-2xl font-extrabold text-derash-ink sm:text-3xl">
-            የመጀመሪያ እርዳታ መመሪያዎች
-          </h1>
-          <p className="text-sm leading-relaxed text-derash-muted sm:text-base">
-            ድምጽ ሳይጠቀሙ በቀጥታ ከታች ካሉት የአደጋ ጊዜ ምድቦች አንዱን በመምረጥ መመሪያውን መመልከት
-            ይችላሉ።
+    <div className="mx-auto max-w-6xl space-y-6 px-4 py-8 sm:px-6 sm:py-10">
+      <header className="flex flex-col justify-between gap-4 rounded-2xl border border-derash-border bg-white p-5 shadow-card sm:p-6 lg:flex-row lg:items-center">
+        <div className="max-w-2xl">
+          <h1 className="text-3xl font-bold text-derash-navy">{t.guides.title}</h1>
+          <p className="mt-2 text-sm leading-relaxed text-derash-muted sm:text-base">
+            {t.guides.description}
           </p>
         </div>
-
         <Link
           to="/voice"
-          className="inline-flex shrink-0 items-center justify-center gap-2 rounded-2xl bg-derash-green px-5 py-3.5 text-sm font-bold text-white shadow-sm transition-colors hover:bg-derash-green-dark"
+          className="inline-flex shrink-0 items-center justify-center gap-2 rounded-xl bg-derash-navy px-4 py-3 text-sm font-semibold text-white hover:bg-derash-navy-deep"
         >
           <Mic className="h-4 w-4" aria-hidden="true" />
-          <span>በድምጽ ረዳት ፈልግ</span>
+          {t.guides.searchWithVoice}
         </Link>
       </header>
 
-      {/* Search bar */}
-      <div className="relative max-w-md">
-        <Search
-          className="pointer-events-none absolute left-4 top-1/2 h-4 w-4 -translate-y-1/2 text-derash-muted"
-          aria-hidden="true"
-        />
-        <input
-          type="search"
-          value={searchQuery}
-          onChange={(event) => setSearchQuery(event.target.value)}
-          placeholder="መመሪያ ይፈልጉ (ለምሳሌ፡ ቃጠሎ፣ ደም)..."
-          aria-label="የመጀመሪያ እርዳታ መመሪያ ፈልግ"
-          className="w-full rounded-2xl border border-derash-border bg-white py-3 pl-11 pr-4 text-sm text-derash-ink placeholder:text-derash-muted focus:border-derash-green focus:outline-none"
-        />
+      <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+        <div className="relative w-full sm:max-w-md">
+          <Search
+            className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-derash-muted"
+            aria-hidden="true"
+          />
+          <input
+            type="search"
+            value={searchQuery}
+            onChange={(event) => setSearchQuery(event.target.value)}
+            placeholder={t.guides.searchPlaceholder}
+            aria-label={t.guides.searchLabel}
+            className="w-full rounded-xl border border-derash-border bg-white py-3 pl-10 pr-3 text-base text-derash-ink placeholder:text-derash-muted focus:border-derash-navy"
+          />
+        </div>
+        <div role="group" aria-label={t.guides.filterLabel} className="flex flex-wrap gap-2">
+          {FILTERS.map((filter) => {
+            const selected = urgency === filter;
+            return (
+              <button
+                key={filter}
+                type="button"
+                aria-pressed={selected}
+                onClick={() => setUrgency(filter)}
+                className={`rounded-full px-3 py-1.5 text-sm font-semibold ${
+                  selected
+                    ? 'bg-derash-navy text-white'
+                    : 'border border-derash-border bg-white text-derash-navy hover:bg-derash-navy-soft'
+                }`}
+              >
+                {t.guides[filter]}
+              </button>
+            );
+          })}
+        </div>
       </div>
 
-      {/* Category Cards Grid */}
+      <p className="text-sm text-derash-muted">
+        {formatMessage(t.guides.resultCount, { count: filteredCategories.length })}
+      </p>
+
       {filteredCategories.length > 0 ? (
-        <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
           {filteredCategories.map((category) => (
             <CategoryCard key={category.id} category={category} />
           ))}
         </div>
       ) : (
         <div className="rounded-2xl border border-derash-border bg-white p-8 text-center">
-          <p className="text-base font-semibold text-derash-ink">
-            «{searchQuery}» የሚል መመሪያ አልተገኘም።
-          </p>
+          <h2 className="text-lg font-bold text-derash-navy">{t.guides.noResultsTitle}</h2>
+          <p className="mt-2 text-sm text-derash-muted">{t.guides.noResultsBody}</p>
           <button
             type="button"
-            onClick={() => setSearchQuery('')}
-            className="mt-3 rounded-xl bg-derash-green-soft px-4 py-2 text-sm font-semibold text-derash-green hover:bg-derash-green hover:text-white"
+            onClick={() => {
+              setSearchQuery('');
+              setUrgency('all');
+            }}
+            className="mt-4 rounded-xl bg-derash-navy px-4 py-2 text-sm font-semibold text-white hover:bg-derash-navy-deep"
           >
-            ሁሉንም መመሪያዎች አሳይ
+            {t.guides.clearSearch}
           </button>
         </div>
       )}

@@ -1,50 +1,38 @@
 import React from 'react';
+import { useLanguage } from '../context/LanguageContext';
 
-export function DerashLogo({ size = 'md', showTagline = false }) {
+export function DerashLogo({ size = 'md', showTagline = false, tone = 'default' }) {
+  const { t, language } = useLanguage();
   const iconDimensions = size === 'sm' ? 'h-9 w-9' : 'h-11 w-11';
-  const titleClass = size === 'sm' ? 'text-xl' : 'text-2xl';
+  const titleClass = size === 'sm' ? 'text-lg' : 'text-xl';
+  const primary = tone === 'inverse' ? 'text-white' : 'text-derash-navy';
+  const secondary = tone === 'inverse' ? 'text-white/70' : 'text-derash-muted';
 
   return (
-    <div className="inline-flex items-center gap-3">
+    <div className="inline-flex items-center gap-2.5">
       <svg
         viewBox="0 0 64 64"
-        fill="none"
-        xmlns="http://www.w3.org/2000/svg"
         className={`${iconDimensions} shrink-0`}
         aria-hidden="true"
       >
-        <rect width="64" height="64" rx="16" fill="#0F5132" />
+        <rect width="64" height="64" rx="16" fill={tone === 'inverse' ? '#F4F7FB' : '#0B2545'} />
         <path
-          d="M15 21C15 16.5817 18.5817 13 23 13H39C43.4183 13 47 16.5817 47 21V35C47 39.4183 43.4183 43 39 43H28L19 51V43H23C18.5817 43 15 39.4183 15 35V21Z"
-          fill="#FAF9F6"
-        />
-        <path
-          d="M29 21H33V26.5H38.5V30.5H33V36H29V30.5H23.5V26.5H29V21Z"
-          fill="#0F5132"
-        />
-        <path
-          d="M51 22C53.2 25 53.2 31 51 34"
-          stroke="#A7F3D0"
-          strokeWidth="3"
-          strokeLinecap="round"
+          d="M30 14H34V28H48V32H34V46H30V32H16V28H30V14Z"
+          fill={tone === 'inverse' ? '#0B2545' : '#F4F7FB'}
         />
       </svg>
-
-      <div className="flex flex-col leading-tight">
-        <div className="flex items-baseline gap-2">
-          <span className={`${titleClass} font-bold tracking-tight text-derash-ink`}>
-            ደራሽ
-          </span>
-          <span className="text-xs font-semibold uppercase tracking-wider text-derash-green">
-            DERASH
-          </span>
-        </div>
-        {showTagline && (
-          <span className="text-xs text-derash-muted">
-            የአማርኛ የድምጽ የመጀመሪያ እርዳታ መመሪያ
+      <span className="flex min-w-0 flex-col leading-tight">
+        <span className={`${titleClass} font-bold tracking-tight ${primary}`}>
+          {language === 'am' ? t.brand.name : 'Derash'}
+        </span>
+        {showTagline ? (
+          <span className={`max-w-[16rem] text-xs ${secondary}`}>{t.brand.tagline}</span>
+        ) : (
+          <span className={`text-[11px] font-semibold uppercase tracking-wide ${secondary}`}>
+            {language === 'am' ? 'Derash' : 'ደራሽ'}
           </span>
         )}
-      </div>
+      </span>
     </div>
   );
 }

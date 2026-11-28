@@ -1,11 +1,10 @@
 import { useEffect } from 'react';
+import { useLanguage } from '../context/LanguageContext';
 
 export function useDocumentTitle(title) {
+  const { t } = useLanguage();
+
   useEffect(() => {
-    if (title) {
-      document.title = `${title} | ደራሽ (DERASH)`;
-    } else {
-      document.title = 'ደራሽ (DERASH) | የአማርኛ የድምጽ የመጀመሪያ እርዳታ መመሪያ';
-    }
-  }, [title]);
+    document.title = title ? `${title} | ${t.meta.brandTitle}` : t.meta.defaultTitle;
+  }, [title, t]);
 }
