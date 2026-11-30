@@ -2,8 +2,7 @@ import React from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowRight, BookOpen, Mic } from 'lucide-react';
 import { CategoryCard } from '../components/CategoryCard';
-import { HeroIllustration } from '../components/HeroIllustration';
-import { HowItWorksSteps } from '../components/HowItWorksSteps';
+import { DerashLogo } from '../components/DerashLogo';
 import { SafetyNoticeBanner } from '../components/SafetyNoticeBanner';
 import { useLanguage } from '../context/LanguageContext';
 import { EMERGENCY_CATEGORIES } from '../data/emergencyCategories';
@@ -41,7 +40,9 @@ export function HomePage() {
             </Link>
           </div>
         </div>
-        <HeroIllustration />
+        <div className="flex justify-center rounded-3xl border border-derash-border bg-white px-6 py-8 shadow-card">
+          <DerashLogo variant="lockup" />
+        </div>
       </section>
 
       <section aria-labelledby="categories-heading" className="mx-auto max-w-6xl px-4 py-6 sm:px-6">
@@ -67,27 +68,6 @@ export function HomePage() {
             <CategoryCard key={category.id} category={category} />
           ))}
         </div>
-      </section>
-
-      <section aria-labelledby="how-heading" className="mx-auto max-w-6xl px-4 py-8 sm:px-6">
-        <div className="mb-5 flex flex-col justify-between gap-3 sm:flex-row sm:items-end">
-          <div>
-            <h2 id="how-heading" className="text-2xl font-bold text-derash-navy">
-              {t.home.howTitle}
-            </h2>
-            <p className="mt-2 max-w-2xl text-sm leading-relaxed text-derash-muted sm:text-base">
-              {t.home.howBody}
-            </p>
-          </div>
-          <Link
-            to="/how-it-works"
-            className="inline-flex items-center gap-1 text-sm font-semibold text-derash-navy hover:underline"
-          >
-            {t.home.howLink}
-            <ArrowRight className="h-4 w-4" aria-hidden="true" />
-          </Link>
-        </div>
-        <HowItWorksSteps />
       </section>
 
       <section className="mx-auto max-w-6xl px-4 py-8 sm:px-6">

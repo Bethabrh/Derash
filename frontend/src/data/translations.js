@@ -34,8 +34,6 @@ export const TRANSLATIONS = {
       amharic: 'Amharic',
     },
     safety: {
-      title: 'This is not a substitute for emergency care',
-      body: 'Derash is an educational first-aid assistant. It does not diagnose, prescribe, or replace a clinician or emergency services. If someone is badly hurt, not breathing normally, or getting worse, call your local emergency number immediately. In Ethiopia, ambulance services are often reached at 907.',
       call907: 'Call 907',
       call911: 'Call 911',
       callLocal: 'Call local emergency services',

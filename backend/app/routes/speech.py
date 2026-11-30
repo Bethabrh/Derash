@@ -30,10 +30,13 @@ def _provider_message(response: httpx.Response) -> str:
         payload = response.json()
     except ValueError:
         return "Addis Scribe could not transcribe that recording."
+    detail = payload
     if isinstance(payload, dict):
-        detail = payload.get("message") or payload.get("detail") or payload.get("error")
-        if isinstance(detail, str) and detail and "sk_" not in detail:
-            return detail
+        detail = payload.get("error") or payload.get("message") or payload.get("detail")
+        if isinstance(detail, dict):
+            detail = detail.get("message") or detail.get("code")
+    if isinstance(detail, str) and detail and "sk_" not in detail:
+        return detail
     return "Addis Scribe could not transcribe that recording."
 
 
@@ -102,7 +105,10 @@ async def transcribe_audio(file: UploadFile = File(...)) -> TranscriptionRespons
 
     transcript = _extract_text(payload)
     if not transcript:
-        raise HTTPException(status_code=502, detail="Addis Scribe returned no transcript.")
+        raise HTTPException(
+            status_code=422,
+            detail="No speech was recognized. Move closer to the microphone and try again.",
+        )
 
     return TranscriptionResponse(
         transcript=transcript,

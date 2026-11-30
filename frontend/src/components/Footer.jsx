@@ -18,7 +18,9 @@ export function Footer() {
     <footer className="mt-16 bg-derash-navy text-white">
       <div className="mx-auto grid max-w-6xl gap-10 px-4 py-12 sm:px-6 md:grid-cols-3">
         <div className="space-y-4">
-          <DerashLogo size="sm" showTagline tone="inverse" />
+          <div className="max-w-[220px] rounded-2xl bg-white p-3">
+            <DerashLogo variant="lockup" />
+          </div>
           <p className="text-sm leading-relaxed text-white/80">{t.footer.description}</p>
         </div>
 

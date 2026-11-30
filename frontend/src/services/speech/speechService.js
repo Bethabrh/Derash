@@ -1,5 +1,6 @@
 import { apiClient } from '../api/apiClient';
 import { transcribeWithMock } from './mockSpeechProvider';
+import { recordingToWavBlob } from './wavEncoder';
 
 export const SPEECH_PROVIDERS = {
   MOCK: 'mock',
@@ -25,14 +26,9 @@ async function transcribeWithBackend(audioBlob) {
     throw error;
   }
 
-  const extension = audioBlob.type.includes('mp4')
-    ? 'm4a'
-    : audioBlob.type.includes('ogg')
-      ? 'ogg'
-      : 'webm';
-
+  const wavBlob = await recordingToWavBlob(audioBlob);
   const formData = new FormData();
-  formData.append('file', audioBlob, `derash-recording.${extension}`);
+  formData.append('file', wavBlob, 'derash-recording.wav');
 
   const response = await apiClient.postFormData('/speech/transcribe', formData, {
     timeoutMs: 90000,
